@@ -23,6 +23,12 @@ const  UserSchema = new mongoose.Schema({
         select: false
         // to prevent the password from being returned in the response
     },
+    phoneNumber: {
+        type: String,
+        required: true,
+        trim: true,
+        unique: true
+    },
     AdressList:[{
         type: mongoose.Schema.Types.ObjectId,
         ref: "Address",

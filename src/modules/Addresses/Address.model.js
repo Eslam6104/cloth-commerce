@@ -12,7 +12,11 @@ const AddressSchema = new mongoose .Schema({
          type: Boolean,
          default: false,
          }
-  },
+  },phoneNumber: {
+      type: String,
+      required: true,
+      trim: true
+  }
 },{ timestamps: true });
  const Address = mongoose.model("Address", AddressSchema);
  export { Address };
