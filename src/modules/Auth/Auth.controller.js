@@ -1,7 +1,7 @@
 import jessonwebtoken from "jsonwebtoken";
 import { User } from "../models/user.model.js";
 const SignIn= (user)=>{
-    return jsonwebtoken.sign({ id: user._id }, process.env.SECRET_KEY, { expiresIn: '1h' });
+    return jessonwebtoken.sign({ id: user._id }, process.env.SECRET_KEY, { expiresIn: '1h' });
      
 }
 const login=async (req, res) => {
