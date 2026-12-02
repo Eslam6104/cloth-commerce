@@ -1,12 +1,12 @@
 import jessonwebtoken from "jsonwebtoken";
-import { User } from "../models/user.model.js";
+import { User } from "../User/user.model.js";
 const SignIn= (user)=>{
     return jessonwebtoken.sign({ id: user._id }, process.env.SECRET_KEY, { expiresIn: '1h' });
      
 }
 const login=async (req, res) => {
     const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email }).select('+password');
     if (!user) {
         return res.status(401).json({ message: 'Invalid email or password' });
     }
