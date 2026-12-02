@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+import { Address } from "../Addresses/Address.model.js";
 const  UserSchema = new mongoose.Schema({
     name: {
         type: String,
@@ -24,7 +25,7 @@ const  UserSchema = new mongoose.Schema({
     },
     AdressList:[{
         type: mongoose.Schema.Types.ObjectId,
-        ref: "UserAddress",
+        ref: "Address",
         required: true
     }],
     role: {
