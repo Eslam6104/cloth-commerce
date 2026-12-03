@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
-import { Address } from "../Addresses/Address.model.js";
 const  UserSchema = new mongoose.Schema({
     name: {
         type: String,
@@ -25,7 +24,6 @@ const  UserSchema = new mongoose.Schema({
     },
     phoneNumber: {
         type: String,
-        required: true,
         trim: true,
         unique: true
     },
@@ -38,6 +36,10 @@ const  UserSchema = new mongoose.Schema({
         type: String,
         enum: ["user", "admin"],
         default: "user"
+    },
+    isActive: {
+        type: Boolean,
+        default: true
     }
 
 },{ timestamps: true})
