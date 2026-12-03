@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import User from "../Users/User.model.js";
 const AddressSchema = new mongoose .Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,
@@ -21,7 +20,9 @@ const AddressSchema = new mongoose .Schema({
   },phoneNumber: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      sparse: true,
+      match: [/^\d{11}$/, "Please enter a valid phone number"]
   },
   isActive: {
       type: Boolean,

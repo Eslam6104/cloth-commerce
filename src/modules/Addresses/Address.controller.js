@@ -41,7 +41,7 @@ export const updateAddress = async (req, res) => {
         res.status(500).json({ message: err.message });
     }
 }
-const deleteAddress = async (req, res) => {
+export const deleteAddress = async (req, res) => {
     const userId = req.user._id;
     const { id } = req.params;
     try {
