@@ -6,7 +6,7 @@ import path from "path";
 import Category from "../../models/categories.model.js";
 export const createProduct = async (req, res, next) => {
     try {
-        const { title, description, stock, slug,price,categorySlug } = req.body;
+        const { title, description, stock, slug,price,categorySlug,newArrival,BestSeller } = req.body;
          const category = await Category.findOne({ slug: categorySlug, isActive: true });
         if (!category) {
             throw new AppError("Category not found", 404);
@@ -22,7 +22,7 @@ export const createProduct = async (req, res, next) => {
         if (existingProduct) {
             throw new AppError("Product with this slug already exists", 409);
         }
-        const product = await Product.create({ title, description, img, stock, slug, price, category: category._id });
+        const product = await Product.create({ title, description, img, stock, slug, price, category: category._id, newArrival, BestSeller });
         res.status(201).json({ message: "Product created successfully", product });
     }
     catch (err) {
@@ -40,7 +40,7 @@ export const updateProduct = async (req, res, next) => {
             throw new AppError("Invalid product ID", 400);
         }
        
-        const { title, description, stock, slug } = req.body;
+        const { title, description, stock, slug,newArrival,BestSeller } = req.body;
         const updateData = {};
         if (title) updateData.title = title;
         if (description) updateData.description = description;
@@ -56,11 +56,17 @@ export const updateProduct = async (req, res, next) => {
             }
             updateData.slug = slug;
         }
+        if (newArrival !== undefined) {
+            updateData.newArrival = newArrival;
+        }
+        if (BestSeller !== undefined) {
+            updateData.BestSeller = BestSeller;
+        }
         if (req.file) {
               const oldImagePath = path.resolve(
                     process.env.UPLOAD_PATH,
-                    "categories",
-                    path.basename(oldCategory.img));
+                    "products",
+                    path.basename(product.img));
             await unlink(oldImagePath);
             updateData.img = `/uploads/products/${req.file.filename}`;
         }

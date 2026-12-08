@@ -24,6 +24,14 @@ const ProductSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    newArrival:{
+        type: Boolean,
+        default: false
+    },
+    BestSeller:{
+        type: Boolean,
+        default: false
+    },
     isActive: {
         type: Boolean,
         default: true
