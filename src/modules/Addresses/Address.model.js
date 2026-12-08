@@ -18,11 +18,7 @@ const AddressSchema = new mongoose .Schema({
          default: false,
          }
   },phoneNumber: {
-      type: String,
-      required: true,
-      trim: true,
-      sparse: true,
-      match: [/^\d{11}$/, "Please enter a valid phone number"]
+    //  user.phoneNumber
   },
   isActive: {
       type: Boolean,

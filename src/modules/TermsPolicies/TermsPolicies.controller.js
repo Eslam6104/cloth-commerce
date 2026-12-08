@@ -1,29 +1,27 @@
 import { TermsPolicies} from "./TermsPolicies.model";
 // ? create new terms and policies
-export const createTermsPolicies = async (req, res) => {
+export const createTermsPolicies = async (req, res, next) => {
    try {
       const { title, content } = req.body;
       const NewTermsPolicies = await TermsPolicies.create({ title, content });
       res.status(201).json(NewTermsPolicies);
    } catch (err) {
-      console.error(err);
-      res.status(500).json({ message: "Error creating terms and policies" });
+      next(err);
    }
 }
 // ? get all terms and policies
-export const GetTermsPolicies = async (req, res) => {
+export const GetTermsPolicies = async (req, res, next) => {
    try{
       const termsPolicies = await TermsPolicies.find({isActive: true});
       res.status(200).json(termsPolicies);
 
    }
    catch (err) {
-      console.error(err);
-      res.status(500).json({ message: "Error retrieving terms and policies" });
+      next(err);
    }
 }
 // ?get id
-export const GetTermsPoliciesById = async (req, res) => {
+export const GetTermsPoliciesById = async (req, res, next) => {
    try{
       const { id } = req.params;
       const termsPolicies = await TermsPolicies.findById(id,{isActive: true});
@@ -33,12 +31,11 @@ export const GetTermsPoliciesById = async (req, res) => {
       res.status(200).json(termsPolicies);
    }
    catch (err) {
-      console.error(err);
-      res.status(500).json({ message: "Error retrieving terms and policies" });
+      next(err);
    }
 }
 // ? update terms and policies
-export const UpdateTermsPolicies = async (req, res) => {
+export const UpdateTermsPolicies = async (req, res, next) => {
    try{
       const {id} = req.params;
       const { title, content } = req.body;
@@ -49,13 +46,12 @@ export const UpdateTermsPolicies = async (req, res) => {
       res.status(200).json(updatedTermsPolicies);
    }
    catch(err){
-      console.error(err);
-      res.status(500).json({ message: "Error updating terms and policies" });
+      next(err);
 
    }
 }
 // ? delete terms and policies
-export const DeleteTermsPolicies = async (req, res) => {
+export const DeleteTermsPolicies = async (req, res, next) => {
    try{
       const {id} = req.params;
       const deletedTermsPolicies = await TermsPolicies.findByIdAndUpdate(id,{isActive: false}, { new: true });
@@ -65,7 +61,6 @@ export const DeleteTermsPolicies = async (req, res) => {
       res.status(200).json(deletedTermsPolicies);
    }
    catch(err){
-      console.error(err);
-      res.status(500).json({ message: "Error deleting terms and policies" });
+      next(err);
    }
 }

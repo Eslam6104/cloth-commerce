@@ -8,12 +8,20 @@ const ProductSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    imgs: [{
+    img: {
         type: String,
         required: true
-    }],
+    },
     stock: {
         type: Number,
+        required: true
+    },
+    price: {
+        type: Number,
+        required: true
+    },
+    category: {
+        type: String,
         required: true
     },
     isActive: {

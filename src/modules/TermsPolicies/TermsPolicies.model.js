@@ -8,7 +8,13 @@ const TermsPoliciesSchema = new mongoose.Schema({
   content: {
     type: String,
     required: true
-  },isActive: {
+  },
+  status: {
+    type: String,
+    enum: ["pending", "accepted", "rejected"],
+    default: "pending"
+  }
+  ,isActive: {
     type: Boolean,
     default: true
   }
