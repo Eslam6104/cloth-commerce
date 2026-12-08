@@ -5,9 +5,9 @@ import {upload} from "../middlewares/upload.middleware.js";
 import express from "express";
 const ProductRouter = express.Router();
 
-ProductRouter.post("/", authenticate, upload("products").single("images"), authorize(["admin"]), createProduct);
+ProductRouter.post("/", authenticate, authorize("admin"), upload("products").single("images"), createProduct);
 ProductRouter.get("/", getAllProducts);
 ProductRouter.get("/:id", getProduct);
-ProductRouter.patch("/:id", authenticate, upload("products").single("images"), authorize(["admin"]), updateProduct);
-ProductRouter.delete("/:id", authenticate, authorize(["admin"]), deleteProduct);
+ProductRouter.patch("/:id", authenticate, authorize("admin"), upload("products").single("images"), updateProduct);
+ProductRouter.delete("/:id", authenticate, authorize("admin"), deleteProduct);
 export default ProductRouter;
