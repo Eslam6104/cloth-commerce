@@ -7,6 +7,7 @@ import FaqRouter from './src/modules/Faq/route.js';
 import TestimonialRouter from './src/routes/testomonial.route.js';
 import login from './src/modules/Auth/Auth.controller.js'
 import CategoryRouter from './src/routes/categories.route.js';
+import ProductRouter from './src/routes/products.route.js';
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,6 +20,7 @@ app.post('/api/v1/login', login);
 app.use('/api/v1/users', UserRouter);
 app.use('/api/v1/categories', CategoryRouter);
 app.use('/api/v1/faq', FaqRouter);
+app.use('/api/v1/products', ProductRouter);
 app.use('/api/v1/testimonials', TestimonialRouter);
 app.use((req, res, next) => {
   const err = new Error(`Route not found: ${req.method} ${req.originalUrl}`);

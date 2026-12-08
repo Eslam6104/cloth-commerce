@@ -1,6 +1,7 @@
-import Product from "./Products.model";
+import Product from "./Products.model.js";
 import AppError from "../../utils/AppError.util.js";
 import { unlink } from "fs/promises";
+import mongoose from "mongoose";
 export const createProduct = async (req, res, next) => {
     try {
         const { title, description, stock, slug } = req.body;
