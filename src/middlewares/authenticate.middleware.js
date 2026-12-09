@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { User } from '../modules/User/user.model.js';
+import { User } from '../models/user.model.js';
 import AppError from '../utils/AppError.util.js';
 export const authenticate = async (req, res, next) => {
 try{

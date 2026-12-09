@@ -17,6 +17,6 @@ Rate: {
     default: "pending"
   }
 
-})
+}, { timestamps: true })
 const Testomonial = mongoose.model("Testomonial", TestomonialSchema);
 export default Testomonial;

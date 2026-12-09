@@ -1,4 +1,4 @@
-import Testomonial from "./Testomonial.model.js";
+import Testomonial from "../../models/Testomonial.model.js";
 import AppError from "../../utils/AppError.util.js";
 export const CreateTestomonial = async (req, res, next) => {
 try{

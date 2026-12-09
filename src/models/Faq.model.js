@@ -16,6 +16,6 @@ const FaqSchema = new mongoose.Schema({
         type: Boolean,
         default: true
     }
-})
+}, { timestamps: true })
 const Faq = mongoose.model("Faq", FaqSchema);
 export default Faq;

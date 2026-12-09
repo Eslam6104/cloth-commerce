@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { TermsOrPolicies } from "../../Enums/TermsPolicies.js";
+import { TermsOrPolicies } from "../Enums/TermsPolicies.js";
 const TermsPoliciesSchema = new mongoose.Schema({
   title: {
     type: String,

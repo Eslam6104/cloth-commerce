@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-const CheckOutSchema=mongoose.newSchema({
+const CheckOutSchema=new mongoose.Schema({
     user:{
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
@@ -32,4 +32,4 @@ const CheckOutSchema=mongoose.newSchema({
         }
         
     }]
-})
+}, { timestamps: true })

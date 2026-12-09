@@ -1,5 +1,5 @@
 import jessonwebtoken from "jsonwebtoken";
-import { User } from "../User/user.model.js";
+import { User } from "../../models/user.model.js";
 import AppError from "../../utils/AppError.util.js";
 const SignIn= (user)=>{
     if(!process.env.SECRET_KEY){

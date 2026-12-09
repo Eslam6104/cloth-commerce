@@ -1,4 +1,4 @@
-import { Address } from "./Address.model";
+import { Address } from "../../models/Address.model.js";
 import AppError from "../../utils/AppError.util.js";
 export const CreateAddress = async (req, res, next) => {
     try {

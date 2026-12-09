@@ -5,7 +5,7 @@ import path from "path";
 import { unlink } from "fs/promises";
 export const createCategory = async (req, res, next) => {
     try{
-        const { title, slug } = req.body;
+        const { title, slug,description } = req.body;
         const parentId = req.body.parent || null;
         let parent = null;
         if(!title||!slug){
@@ -40,8 +40,7 @@ export const createCategory = async (req, res, next) => {
         if(existingCategory){
             return res.status(400).json({ message: "Category already exists" });
         }
-        const category =await  Category.create({ title, slug, img: `/uploads/categories/${req.file.filename}`,
-              parent: parent?._id || null, });
+        const category =await  Category.create({ title, slug, img: `/uploads/categories/${req.file.filename}`, description });
     
         res.status(201).json({ message: "Category created successfully", category });
     }
@@ -81,7 +80,7 @@ try{
     if (!oldCategory) {
     throw new AppError("Category not found", 404);
     }
-    const { title, slug, parentId } = req.body;
+    const { title, slug, parentId,description } = req.body;
     const updateData = {};
     if (title) updateData.title = title;
     if (slug) {
@@ -90,6 +89,9 @@ try{
             throw new AppError("Slug already exists", 400);
         }
         updateData.slug = slug;
+    }
+    if (description) {
+        updateData.description = description;
     }
     if (parentId) {
         if(parentId === id) {

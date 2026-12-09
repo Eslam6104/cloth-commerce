@@ -21,10 +21,10 @@ const ProductSchema = new mongoose.Schema({
         required: true
     },
     category: {
-        type: String,
+        type: Object.mongoose.Types.ObjectId,
         required: true
     },
-    newArrival:{
+    NewArrival:{
         type: Boolean,
         default: false
     },
@@ -41,6 +41,6 @@ const ProductSchema = new mongoose.Schema({
         unique: true,
         required: true
     },
-})
+},{ timestamps: true });
 const Product = mongoose.model("Product", ProductSchema);
 export default Product;

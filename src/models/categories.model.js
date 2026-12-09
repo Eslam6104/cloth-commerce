@@ -9,6 +9,10 @@ const CategorySchema = new mongoose.Schema({
         minlength: 3,
         required: true
     },
+    description: {
+        type: String,
+        required: true
+    },
     slug: {
        type: String,
       required: true,

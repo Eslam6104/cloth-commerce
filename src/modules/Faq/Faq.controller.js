@@ -1,4 +1,4 @@
-import Faq from "./Faq.model.js";
+import Faq from "../../models/Faq.model.js";
 import AppError from "../../utils/AppError.util.js";
 
 export const CreateFaq = async (req, res, next) => {

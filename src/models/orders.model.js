@@ -31,6 +31,6 @@ const OrderSchema = new mongoose.Schema({
                 type: mongoose.Schema.Types.ObjectId,
                 ref: "UserAddress",
                 required: true}
-})
+}, { timestamps: true })
 const Order = mongoose.model("Order", OrderSchema);
 export default Order;

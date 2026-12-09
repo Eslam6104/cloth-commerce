@@ -1,4 +1,4 @@
-import { TermsPolicies} from "./TermsPolicies.model";
+import { TermsPolicies} from "../../models/TermsPolicies.model.js";
 // ? create new terms and policies
 export const createTermsPolicies = async (req, res, next) => {
    try {

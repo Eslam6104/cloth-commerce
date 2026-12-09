@@ -1,4 +1,4 @@
-import { User, emailRegex, passwordRegex, phoneNumberRegex } from "./user.model.js";
+import { User, emailRegex, passwordRegex, phoneNumberRegex } from "../../models/user.model.js";
 
 export const createUser = async (req, res, next) => {
     try {
