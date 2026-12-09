@@ -8,7 +8,7 @@ export const createCategory = async (req, res, next) => {
         const { title, slug,description } = req.body;
         const parentId = req.body.parent || null;
         let parent = null;
-        if(!title||!slug){
+        if(!title||!slug||description){
         throw new AppError("Title and slug are required", 400);
         }
         if (!req.file) {
@@ -40,7 +40,7 @@ export const createCategory = async (req, res, next) => {
         if(existingCategory){
             return res.status(400).json({ message: "Category already exists" });
         }
-        const category =await  Category.create({ title, slug, img: `/uploads/categories/${req.file.filename}`, description });
+        const category =await  Category.create({ title, slug, img: `/uploads/categories/${req.file.filename}`, description,parent: parentId });
     
         res.status(201).json({ message: "Category created successfully", category });
     }
@@ -63,7 +63,7 @@ export const getAllCategories = async (req, res, next) => {
 export const getCategoryBySlug = async (req, res, next) => {
     try{
         const { slug } = req.params;
-        const category = await Category.findOne({ slug }).populate('parent', 'title slug');
+        const category = await Category.findOne({ slug, isActive: true }, { isActive: 1, title: 1, description: 1, img: 1, slug: 1, parent: 1 }).populate('parent', 'title slug');
         if(!category){
             throw new AppError("Category not found", 404);
         }
@@ -100,19 +100,22 @@ try{
         if (!mongoose.Types.ObjectId.isValid(parentId)) {
             throw new AppError("Invalid parent category ID", 400);
         }
-        const parentCategory = await Category.findOne({ _id: parentId, isActive: true, parent: 0 });
+        const parentCategory = await Category.findOne({ _id: parentId, isActive: true, parent: null });
         if (!parentCategory) {
             throw new AppError("Parent category not found", 404);
         }
-        let hasChildren = await Category.find({ parent: id, isActive: true });
+        let hasChildren = await Category.findOne({ parent: id, isActive: true });
         if (hasChildren) {
             throw new AppError("Cannot set a parent category for a category before moving its children", 400);
         }
-        updateData.parentId = parentId;
-    }
-     if (req.file) {
+        updateData.parent = parentId;
+    }  
+    if (req.file) {
         updateData.img = `/uploads/categories/${req.file.filename}`;
     }
+    
+      const category = await Category.findByIdAndUpdate(id, updateData, { new: true });
+
     if (req.file && oldCategory.img) {
     const oldImagePath = path.resolve(
         process.env.UPLOAD_PATH,
@@ -132,11 +135,7 @@ try{
        throw new AppError("No fields to update", 400);
     }
    
-    const category = await Category.findByIdAndUpdate(id, updateData, { new: true });
-    if(!category){
-        throw new AppError("Category not found", 404);
-    }
-
+  
   res.status(200).json({ message: "Category updated successfully", category });
 }
 

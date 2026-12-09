@@ -6,30 +6,29 @@ import path from "path";
 import Category from "../../models/categories.model.js";
 export const createProduct = async (req, res, next) => {
     try {
-        const { title, description, stock, slug,price,categorySlug,newArrival,BestSeller } = req.body;
-          if (!title || !description || price=== undefined || stock=== undefined || !slug|| !categorySlug) {
+        const { title, description, stock, slug, price, categorySlug, newArrival, BestSeller } = req.body;
+        if (!title || !description || price === undefined || stock === undefined || !slug || !categorySlug) {
             throw new AppError("Title, description, price, stock and slug are required", 400);
         }
-        if(  !Number.isFinite(Number(price)) ||
-            Number(price) <= 0 ||
-            !Number.isInteger(Number(stock)) ||
-            Number(stock) < 0) {
+        const numericPrice = Number(price);
+        const numericStock = Number(stock);
+        const isNewArrival = newArrival === "true" || newArrival === true;
+        const isBestSeller = BestSeller === "true" || BestSeller === true;
+        if (!Number.isFinite(numericPrice) || numericPrice <= 0 ||
+            !Number.isInteger(numericPrice) || numericPrice < 0) {
             throw new AppError("Price must be a positive number and stock must be a non-negative integer", 400);
         }
-        NewArrival = newArrival === 'true' || newArrival === true;
-        BestSeller = BestSeller === 'true' || BestSeller === true;
-         price = Number(req.body.price);
-         stock = Number(req.body.stock);
-         if (!req.file) {
+
+        if (!req.file) {
             throw new AppError("Product image is required", 400);
         }
         const category = await Category.findOne({ slug: categorySlug, isActive: true });
         if (!category) {
             throw new AppError("Category not found", 404);
         }
-       
+
         const img = `/uploads/products/${req.file.filename}`;
-      
+
         const existingProduct = await Product.findOne({ slug });
         if (existingProduct) {
             throw new AppError("Product with this slug already exists", 409);
@@ -38,12 +37,14 @@ export const createProduct = async (req, res, next) => {
         res.status(201).json({ message: "Product created successfully", product });
     }
     catch (err) {
-          try {
-        await unlink(req.file.path);
-    } catch (fileError) {
-        console.error("Failed to remove uploaded image:", fileError);
-    }
-    
+        try {
+            if (req.file?.path) {
+                await unlink(req.file.path);
+            }
+        } catch (fileError) {
+            console.error("Failed to remove uploaded image:", fileError);
+        }
+
         next(err);
     }
 }
@@ -53,12 +54,12 @@ export const updateProduct = async (req, res, next) => {
         if (!mongoose.Types.ObjectId.isValid(id)) {
             throw new AppError("Invalid product ID", 400);
         }
-       
-        const { title, description, stock, slug,newArrival,BestSeller,categorySlug } = req.body;
+
+        const { title, description, stock, slug, newArrival, BestSeller, categorySlug, price } = req.body;
         const updateData = {};
         if (title) updateData.title = title;
         if (description) updateData.description = description;
-        if (stock|| stock==0) updateData.stock = stock;
+        if (stock || stock == 0) updateData.stock = stock;
         const product = await Product.findById(id);
         if (!product) {
             throw new AppError("Product not found", 404);
@@ -78,38 +79,45 @@ export const updateProduct = async (req, res, next) => {
             updateData.category = category._id;
         }
         if (newArrival !== undefined) {
-            updateData.newArrival = newArrival;
+            updateData.NewArrival = newArrival === "true" || newArrival === true;
         }
         if (BestSeller !== undefined) {
-            updateData.BestSeller = BestSeller;
+
+            updateData.BestSeller = BestSeller === "true" || BestSeller === true;
         }
         if (price) {
+            if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
+                throw new AppError("Price must be a positive number", 400);
+            }
             updateData.price = Number(price);
         }
         if (req.file) {
-              if (product.img) {
-                    const oldImagePath = path.resolve(
+            updateData.img = `/uploads/products/${req.file.filename}`;
+        }
+      
+        const updatedProduct = await Product.findByIdAndUpdate(id, updateData, { new: true });
+        res.status(200).json({ message: "Product updated successfully", product: updatedProduct });
+          if (req.file) {
+            if (product.img) {
+                const oldImagePath = path.resolve(
                     process.env.UPLOAD_PATH,
                     "products",
                     path.basename(product.img));
-                    await unlink(oldImagePath);
-              }
+                await unlink(oldImagePath);
+            }
             updateData.img = `/uploads/products/${req.file.filename}`;
         }
-        const updatedProduct = await Product.findByIdAndUpdate(id, updateData, { new: true });
-        res.status(200).json({ message: "Product updated successfully", product: updatedProduct });
-      
-    
+
     }
     catch (err) {
         next(err);
     }
-    }
+}
 export const getAllProducts = async (req, res, next) => {
     try {
         const products = await Product.aggregate([
             { $match: { isActive: true } },
-            { sort: { createdAt: -1 } },
+            { $sort: { createdAt: -1 } },
             {
                 $project:
                 {
@@ -117,6 +125,8 @@ export const getAllProducts = async (req, res, next) => {
                     description: 1,
                     img: 1,
                     slug: 1,
+                    price: 1,
+                    category: 1,
                     stock: { $cond: { if: { $lt: ["$stock", 4] }, then: "$stock", else: "$$REMOVE" } }
 
                 }
@@ -130,9 +140,11 @@ export const getAllProducts = async (req, res, next) => {
         next(err);
     }
 }
-export const getProduct = async (req, res, next) => {
+export const getProductBySlug = async (req, res, next) => {
+
     try {
-        const product = await Product.findById(id, { isActive: 1, title: 1, description: 1, img: 1, stock: 1, slug: 1 });
+        const { slug } = req.params;
+        const product = await Product.findOne({ slug: slug, isActive: true }, { isActive: 1, title: 1, description: 1, img: 1, stock: 1, slug: 1 });
 
         if (!product) {
             return res.status(404).json({ message: "Product not found" });
@@ -144,7 +156,7 @@ export const getProduct = async (req, res, next) => {
     }
 }
 export const deleteProduct = async (req, res, next) => {
-const { id } = req.params;
+    const { id } = req.params;
     try {
         const product = await Product.findById(id);
         if (!product) {

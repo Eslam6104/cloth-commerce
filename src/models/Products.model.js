@@ -21,7 +21,7 @@ const ProductSchema = new mongoose.Schema({
         required: true
     },
     category: {
-        type: Object.mongoose.Types.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         required: true
     },
     NewArrival:{
