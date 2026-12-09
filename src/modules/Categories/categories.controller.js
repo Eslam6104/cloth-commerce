@@ -8,7 +8,7 @@ export const createCategory = async (req, res, next) => {
         const { title, slug,description } = req.body;
         const parentId = req.body.parent || null;
         let parent = null;
-        if(!title||!slug||description){
+        if(!title||!slug||!description){
         throw new AppError("Title and slug are required", 400);
         }
         if (!req.file) {
@@ -35,17 +35,21 @@ export const createCategory = async (req, res, next) => {
     }
 
     }
-      
-        const existingCategory = await Category.findOne({ slug });
-        if(existingCategory){
-            return res.status(400).json({ message: "Category already exists" });
-        }
         const category =await  Category.create({ title, slug, img: `/uploads/categories/${req.file.filename}`, description,parent: parentId });
     
         res.status(201).json({ message: "Category created successfully", category });
     }
     catch(err){
-        next(err);
+        if (req.file?.path) {
+    try {
+        console.log("TRYING TO DELETE:", req.file.path);
+        await unlink(req.file.path);
+        console.log("IMAGE DELETED:", req.file.path);
+    } catch (err) {
+        console.error("CLEANUP ERROR:", err);
+    }
+}
+    next(err);
     }
 }
 export const getAllCategories = async (req, res, next) => {
@@ -113,7 +117,12 @@ try{
     if (req.file) {
         updateData.img = `/uploads/categories/${req.file.filename}`;
     }
-    
+      const isActive =req.body.isActive;
+    if (typeof isActive !== 'undefined') {
+
+        updateData.isActive = isActive=== 'true' || isActive === true;
+        let hasChildren = await Category.updateMany({ parent: id, isActive: false }, { isActive: true });
+    }
       const category = await Category.findByIdAndUpdate(id, updateData, { new: true });
 
     if (req.file && oldCategory.img) {
@@ -157,10 +166,7 @@ export const deleteCategory = async (req, res, next) => {
         if(!category){
             throw new AppError("Category not found", 404);
         }
-        let hasChildren = await Category.findOne({ parent: id, isActive: true });
-        if(hasChildren){
-            throw new AppError("Cannot delete a category that has child categories", 400);
-        }
+        let hasChildren = await Category.updateMany(  { parent: id, isActive: true }, { isActive: false });
         let inActiveData = await Category.findByIdAndUpdate(id, { isActive: false });
         res.status(200).json({ message: "Category deleted successfully" ,inActiveData});
     }
