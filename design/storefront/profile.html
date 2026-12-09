@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Profile — CLOTH</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-page="profile" class="bg-white text-zinc-950">
+  <div id="cloth-header"></div>
+
+  <main id="profile-root" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-zinc-200">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Customer Profile</p>
+        <h1 id="profile-header-name" class="font-editorial text-4xl text-zinc-950 mt-1">Account</h1>
+        <p id="profile-header-email" class="text-xs text-zinc-500 mt-1"></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="orders.html" class="cloth-btn-secondary !py-2 !px-4 !text-xs">All Orders</a>
+        <button type="button" id="profile-logout-btn" class="cloth-btn-secondary !py-2 !px-4 !text-xs">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-10">
+      <!-- Personal Information & Account Settings -->
+      <section class="lg:col-span-5 space-y-8">
+        <div class="border border-zinc-200 p-6">
+          <h2 class="text-xs font-medium uppercase tracking-[0.14em] text-zinc-950 pb-4 border-b border-zinc-200">
+            Personal Information
+          </h2>
+          <form id="profile-info-form" class="space-y-4 pt-5">
+            <div>
+              <label for="profile-name" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Full Name</label>
+              <input type="text" id="profile-name" required class="cloth-input" />
+            </div>
+            <div>
+              <label for="profile-email" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Email</label>
+              <input type="email" id="profile-email" required class="cloth-input" />
+            </div>
+            <div>
+              <label for="profile-phone" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Main Phone Number</label>
+              <input type="tel" id="profile-phone" placeholder="+1 (212) 555-0100" class="cloth-input" />
+              <p class="text-[11px] text-zinc-400 mt-1">Used as fallback when a saved address has no phone number.</p>
+            </div>
+            <button type="submit" class="cloth-btn-primary w-full">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="border border-zinc-200 bg-zinc-50 p-6 space-y-4">
+          <h2 class="text-xs font-medium uppercase tracking-[0.14em] text-zinc-950">Account Settings</h2>
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            Changes made during this session are stored locally in your browser. Resetting restores the original CLOTH mock data.
+          </p>
+          <button type="button" id="profile-reset-demo-btn" class="cloth-btn-secondary w-full !bg-white !text-xs">
+            Reset Demo Session Data
+          </button>
+        </div>
+      </section>
+
+      <!-- Saved Addresses & Order History -->
+      <section class="lg:col-span-7 space-y-10">
+        <div>
+          <div class="flex items-center justify-between gap-4 pb-4 border-b border-zinc-200 mb-5">
+            <div>
+              <h2 class="text-xs font-medium uppercase tracking-[0.14em] text-zinc-950">Saved Addresses</h2>
+              <p class="text-xs text-zinc-500 mt-0.5">One default address at a time; duplicate full addresses are prevented.</p>
+            </div>
+            <button type="button" id="profile-add-address-btn" class="cloth-btn-primary !py-2 !px-4 !text-xs shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Address
+            </button>
+          </div>
+          <div id="profile-addresses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="border border-zinc-200 p-6">
+          <div class="flex items-center justify-between pb-4 border-b border-zinc-200">
+            <h2 class="text-xs font-medium uppercase tracking-[0.14em] text-zinc-950">Recent Order History</h2>
+            <a href="orders.html" class="text-xs uppercase tracking-wider underline underline-offset-4 text-zinc-700 hover:text-zinc-950">View All</a>
+          </div>
+          <div id="profile-orders-list" class="pt-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="cloth-footer"></div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/storefront.js"></script>
+</body>
+</html>

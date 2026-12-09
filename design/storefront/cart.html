@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Bag — CLOTH</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-page="cart" class="bg-white text-zinc-950">
+  <div id="cloth-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="pb-8 border-b border-zinc-200">
+      <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Review Selection</p>
+      <h1 class="font-editorial text-4xl text-zinc-950 mt-1">Shopping Bag</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 items-start">
+      <section id="cart-items-list" class="lg:col-span-8"></section>
+      <aside id="cart-summary-card" class="lg:col-span-4 border border-zinc-200 bg-zinc-50 p-6"></aside>
+    </div>
+  </main>
+
+  <div id="cloth-footer"></div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/storefront.js"></script>
+</body>
+</html>

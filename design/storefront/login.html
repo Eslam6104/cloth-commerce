@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — CLOTH</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-page="login" class="bg-white text-zinc-950">
+  <div id="cloth-header"></div>
+
+  <main class="max-w-md mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="text-center mb-8">
+      <p class="text-[11px] uppercase tracking-[0.18em] text-zinc-400">Account Access</p>
+      <h1 class="font-editorial text-4xl text-zinc-950 mt-1">Sign In</h1>
+    </div>
+
+    <div class="border border-zinc-200 p-6 sm:p-8 bg-white">
+      <form id="login-form" class="space-y-5">
+        <div>
+          <label for="login-email" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Email Address</label>
+          <input type="email" id="login-email" required placeholder="name@example.com" class="cloth-input" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" class="cloth-input" />
+        </div>
+
+        <p id="login-error" class="hidden text-xs text-rose-800 bg-rose-50 border border-rose-200 px-3 py-2"></p>
+
+        <button type="submit" class="cloth-btn-primary w-full">Sign In</button>
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-zinc-200 space-y-3">
+        <p class="text-[11px] uppercase tracking-wider text-zinc-400">Demo Account Shortcut</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-demo-login="nadia.mansouri@example.com"
+            class="text-xs border border-zinc-200 hover:border-zinc-950 px-3 py-1.5 transition-colors">
+            Nadia El-Mansouri
+          </button>
+          <button type="button" data-demo-login="julian.vance@example.com"
+            class="text-xs border border-zinc-200 hover:border-zinc-950 px-3 py-1.5 transition-colors">
+            Julian Vance
+          </button>
+        </div>
+        <p class="text-[11px] text-zinc-400 leading-relaxed">
+          Frontend UI preview only — no real authentication or server security is performed here.
+        </p>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-zinc-500 mt-6">
+      New to CLOTH? <a href="register.html" class="text-zinc-950 underline underline-offset-4">Create an account</a>
+    </p>
+  </main>
+
+  <div id="cloth-footer"></div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/storefront.js"></script>
+</body>
+</html>

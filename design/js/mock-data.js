@@ -1,0 +1,645 @@
+/**
+ * CLOTH — Mock Data & Configurable Platform Definitions
+ *
+ * Designed to mirror MongoDB/Express.js document structures cleanly without
+ * inventing backend API endpoints or hardcoding fixed workflows.
+ */
+
+window.CLOTH_MOCK_DATA = {
+  // Configurable Store Identity & Settings (Supported Capabilities Only)
+  storeConfig: {
+    brandName: 'CLOTH',
+    tagline: 'Architectural silhouettes in restrained neutrals.',
+    currency: 'USD',
+    currencySymbol: '$',
+    locale: 'en-US',
+    supportEmail: 'concierge@cloth-atelier.example',
+    studioLocation: '48 Mercer Street, Suite 4B, New York, NY 10013',
+    shippingThresholdFree: 350,
+    standardShippingFee: 18,
+    announcementText: 'Autumn / Winter Archive — Complimentary shipping on orders over $350',
+    paymentMethods: [
+      { id: 'cod', label: 'Cash on Delivery', description: 'Pay upon courier arrival.' },
+      { id: 'card_delivery', label: 'Card Terminal on Delivery', description: 'Pay by card with the courier upon delivery.' },
+      { id: 'bank_transfer', label: 'Direct Bank Transfer', description: 'Transfer instructions provided upon order placement.' },
+    ],
+  },
+
+  // Backend Permission Flags — UI strictly respects these flags
+  adminPermissions: {
+    canCreateProduct: true,
+    canEditProduct: true,
+    canArchiveProduct: true,
+    canManageCategories: true,
+    canManageOrderStatus: false, // Order status workflow awaits backend definition
+    canReplyMessages: false,     // Outbound email reply not active without backend SMTP/API
+  },
+
+  // Configurable Order Status Registry (No fixed hardcoded workflow invented)
+  orderStatusConfig: {
+    configurableNote: 'Status labels and transitions are centrally configurable and await backend workflow finalization.',
+    labels: {
+      new: { label: 'New', badgeClass: 'bg-zinc-900 text-white border-zinc-900' },
+      received: { label: 'Received', badgeClass: 'bg-stone-100 text-zinc-800 border-stone-300' },
+      preparing: { label: 'In Preparation', badgeClass: 'bg-zinc-100 text-zinc-800 border-zinc-300' },
+      dispatched: { label: 'Dispatched', badgeClass: 'bg-zinc-100 text-zinc-700 border-zinc-300' },
+      completed: { label: 'Completed', badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200' },
+      cancelled: { label: 'Cancelled', badgeClass: 'bg-rose-50 text-rose-900 border-rose-200' },
+    },
+    defaultTimelineOrder: ['new', 'received', 'preparing', 'dispatched', 'completed'],
+  },
+
+  // Categories & Subcategories
+  categories: [
+    {
+      _id: 'cat_outerwear',
+      name: 'Outerwear',
+      slug: 'outerwear',
+      img: 'assets/images/prod-overcoat.jpg',
+      description: 'Architectural coats and weather-resistant trenches tailored from heavyweight wool and dense cotton gabardine.',
+      subcategories: [
+        { title: 'Coats', slug: 'coats', img: 'assets/images/prod-overcoat.jpg' },
+        { title: 'Trench & Rain', slug: 'trench-rain', img: 'assets/images/prod-trench.jpg' },
+        { title: 'Jackets', slug: 'jackets', img: 'assets/images/banner-atelier.jpg' },
+      ],
+    },
+    {
+      _id: 'cat_tailoring',
+      name: 'Tailoring',
+      slug: 'tailoring',
+      img: 'assets/images/prod-blazer.jpg',
+      description: 'Unstructured suiting, pleated wool trousers, and crisp organic cotton shirting built for clean proportion.',
+      subcategories: [
+        { title: 'Blazers', slug: 'blazers', img: 'assets/images/prod-blazer.jpg' },
+        { title: 'Trousers', slug: 'trousers', img: 'assets/images/prod-trousers.jpg' },
+        { title: 'Shirts', slug: 'shirts', img: 'assets/images/prod-overshirt.jpg' },
+      ],
+    },
+    {
+      _id: 'cat_knitwear',
+      name: 'Knitwear',
+      slug: 'knitwear',
+      img: 'assets/images/prod-cashmere-knit.jpg',
+      description: 'Fine-gauge merino and heavyweight brushed cashmere pieces knitted for year-round layering.',
+      subcategories: [
+        { title: 'Sweaters', slug: 'sweaters', img: 'assets/images/prod-cashmere-knit.jpg' },
+        { title: 'Cardigans', slug: 'cardigans', img: 'assets/images/prod-merino-cardigan.jpg' },
+      ],
+    },
+    {
+      _id: 'cat_accessories',
+      name: 'Accessories',
+      slug: 'accessories',
+      img: 'assets/images/prod-tote.jpg',
+      description: 'Structured calfskin carryalls and brushed alpaca wraps finished with restrained hardware.',
+      subcategories: [
+        { title: 'Bags', slug: 'bags', img: 'assets/images/prod-tote.jpg' },
+        { title: 'Scarves', slug: 'scarves', img: 'assets/images/prod-scarf.jpg' },
+      ],
+    },
+  ],
+
+  // Products — Single `img`, NO size variants, NO color variants, manual `isBestSeller` & `isNewArrival`, soft-delete `isDeleted`
+  products: [
+    {
+      _id: 'prod_001',
+      title: 'Double-Breasted Wool Overcoat',
+      description: 'Cut with a relaxed architectural shoulder from 620gsm Italian virgin wool. Features horn buttons, deep welt pockets, and a full cupro lining.',
+      price: 540,
+      category: 'Outerwear',
+      subcategory: 'Coats',
+      stock: 14,
+      img: 'assets/images/prod-overcoat.jpg',
+      isBestSeller: true,
+      isNewArrival: false,
+      isDeleted: false,
+      createdAt: '2026-10-12T09:00:00Z',
+    },
+    {
+      _id: 'prod_002',
+      title: 'Structured Ivory Cotton Blazer',
+      description: 'Single-breasted blazer crafted from compact organic cotton twill with subtle canvas chest structure and clean notched lapels.',
+      price: 390,
+      category: 'Tailoring',
+      subcategory: 'Blazers',
+      stock: 9,
+      img: 'assets/images/prod-blazer.jpg',
+      isBestSeller: true,
+      isNewArrival: true,
+      isDeleted: false,
+      createdAt: '2026-11-18T11:30:00Z',
+    },
+    {
+      _id: 'prod_003',
+      title: 'Ribbed Oatmeal Cashmere Crewneck',
+      description: 'Heavyweight 5-gauge Mongolian cashmere sweater featuring a dense fisherman rib, saddle shoulders, and wide collar trim.',
+      price: 320,
+      category: 'Knitwear',
+      subcategory: 'Sweaters',
+      stock: 18,
+      img: 'assets/images/prod-cashmere-knit.jpg',
+      isBestSeller: true,
+      isNewArrival: false,
+      isDeleted: false,
+      createdAt: '2026-10-04T14:20:00Z',
+    },
+    {
+      _id: 'prod_004',
+      title: 'Pleated Wide-Leg Wool Trousers',
+      description: 'High-rise trousers with twin front pleats and an elongated wide leg in fluid charcoal worsted wool.',
+      price: 265,
+      category: 'Tailoring',
+      subcategory: 'Trousers',
+      stock: 22,
+      img: 'assets/images/prod-trousers.jpg',
+      isBestSeller: false,
+      isNewArrival: true,
+      isDeleted: false,
+      createdAt: '2026-11-22T10:15:00Z',
+    },
+    {
+      _id: 'prod_005',
+      title: 'Crisp Poplin Minimal Overshirt',
+      description: 'Boxy studio overshirt tailored in high-density Japanese cotton poplin with concealed placket and matte mother-of-pearl buttons.',
+      price: 195,
+      category: 'Tailoring',
+      subcategory: 'Shirts',
+      stock: 27,
+      img: 'assets/images/prod-overshirt.jpg',
+      isBestSeller: false,
+      isNewArrival: true,
+      isDeleted: false,
+      createdAt: '2026-11-26T08:45:00Z',
+    },
+    {
+      _id: 'prod_006',
+      title: 'Sand Gabardine Storm Trench',
+      description: 'Full-length belted trench coat woven in water-repellent cotton gabardine with storm flap and raglan sleeves.',
+      price: 485,
+      category: 'Outerwear',
+      subcategory: 'Trench & Rain',
+      stock: 6,
+      img: 'assets/images/prod-trench.jpg',
+      isBestSeller: true,
+      isNewArrival: false,
+      isDeleted: false,
+      createdAt: '2026-09-29T16:00:00Z',
+    },
+    {
+      _id: 'prod_007',
+      title: 'Heather Merino Horn Cardigan',
+      description: 'Midweight combed merino wool cardigan finished with smoked corozo buttons and minimal patch pockets.',
+      price: 245,
+      category: 'Knitwear',
+      subcategory: 'Cardigans',
+      stock: 11,
+      img: 'assets/images/prod-merino-cardigan.jpg',
+      isBestSeller: false,
+      isNewArrival: true,
+      isDeleted: false,
+      createdAt: '2026-11-29T13:10:00Z',
+    },
+    {
+      _id: 'prod_008',
+      title: 'Matte Calfskin Architectural Tote',
+      description: 'Unlined vegetable-tanned Italian calfskin tote with rigid base gusset, interior slip pocket, and hand-painted edges.',
+      price: 420,
+      category: 'Accessories',
+      subcategory: 'Bags',
+      stock: 8,
+      img: 'assets/images/prod-tote.jpg',
+      isBestSeller: true,
+      isNewArrival: false,
+      isDeleted: false,
+      createdAt: '2026-10-19T12:00:00Z',
+    },
+    {
+      _id: 'prod_009',
+      title: 'Gallery Tailored Charcoal Coat',
+      description: 'Elongated single-breasted studio coat cut in brushed melton wool with crisp notch lapels and concealed horn closure.',
+      price: 515,
+      category: 'Outerwear',
+      subcategory: 'Jackets',
+      stock: 3,
+      img: 'assets/images/banner-atelier.jpg',
+      isBestSeller: false,
+      isNewArrival: true,
+      isDeleted: false,
+      createdAt: '2026-12-01T09:30:00Z',
+    },
+    {
+      _id: 'prod_010',
+      title: 'Fine-Gauge Ivory Turtleneck',
+      description: 'Second-skin 18-gauge extra-fine merino turtleneck knitted seamlessly for clean layering under tailored outerwear.',
+      price: 175,
+      category: 'Knitwear',
+      subcategory: 'Sweaters',
+      stock: 30,
+      img: 'assets/images/prod-turtleneck.jpg',
+      isBestSeller: false,
+      isNewArrival: false,
+      isDeleted: false,
+      createdAt: '2026-09-14T15:00:00Z',
+    },
+    {
+      _id: 'prod_011',
+      title: 'Brushed Alpaca Fisherman Wrap',
+      description: 'Generously proportioned winter wrap loomed in Peru from undyed Suri alpaca and virgin wool in a tactile rib.',
+      price: 145,
+      category: 'Accessories',
+      subcategory: 'Scarves',
+      stock: 0,
+      img: 'assets/images/prod-scarf.jpg',
+      isBestSeller: false,
+      isNewArrival: false,
+      isDeleted: false,
+      createdAt: '2026-09-20T11:00:00Z',
+    },
+    {
+      _id: 'prod_013',
+      title: 'Archive Boiled Wool Atelier Coat',
+      description: 'Limited-run raw-edge boiled wool coat from the early autumn capsule. Retained in archive records for order reference.',
+      price: 510,
+      category: 'Outerwear',
+      subcategory: 'Coats',
+      stock: 0,
+      img: 'assets/images/prod-overcoat.jpg',
+      isBestSeller: false,
+      isNewArrival: false,
+      isDeleted: true, // Soft-deleted / archived product
+      createdAt: '2026-08-05T10:00:00Z',
+    },
+  ],
+
+  // Customers (with Saved Addresses adhering to Address Business Logic)
+  customers: [
+    {
+      _id: 'cust_001',
+      name: 'Nadia El-Mansouri',
+      email: 'nadia.mansouri@example.com',
+      phone: '+1 (212) 555-0148',
+      registeredAt: '2026-07-14T10:20:00Z',
+      addresses: [
+        {
+          _id: 'addr_101',
+          label: 'Residence',
+          fullAddress: '214 Crosby Street, Apt 5A, New York, NY 10012',
+          phone: '+1 (212) 555-0148',
+          isDefault: true,
+        },
+        {
+          _id: 'addr_102',
+          label: 'Design Studio',
+          fullAddress: '79 Greene Street, Floor 3, New York, NY 10012',
+          phone: '', // Intentionally blank to demonstrate fallback to main phone
+          isDefault: false,
+        },
+      ],
+    },
+    {
+      _id: 'cust_002',
+      name: 'Julian Vance',
+      email: 'julian.vance@example.com',
+      phone: '+1 (415) 555-0192',
+      registeredAt: '2026-08-23T14:15:00Z',
+      addresses: [
+        {
+          _id: 'addr_201',
+          label: 'Home',
+          fullAddress: '1420 Jackson Street, San Francisco, CA 94109',
+          phone: '+1 (415) 555-0192',
+          isDefault: true,
+        },
+      ],
+    },
+    {
+      _id: 'cust_003',
+      name: 'Clara Lindqvist',
+      email: 'clara.lindqvist@example.com',
+      phone: '+1 (312) 555-0174',
+      registeredAt: '2026-09-09T09:40:00Z',
+      addresses: [
+        {
+          _id: 'addr_301',
+          label: 'Loft',
+          fullAddress: '832 W Fulton Market, Unit 402, Chicago, IL 60607',
+          phone: '+1 (312) 555-0174',
+          isDefault: true,
+        },
+      ],
+    },
+    {
+      _id: 'cust_004',
+      name: 'Kenji Takahashi',
+      email: 'kenji.t@example.com',
+      phone: '+1 (646) 555-0119',
+      registeredAt: '2026-10-18T17:05:00Z',
+      addresses: [
+        {
+          _id: 'addr_401',
+          label: 'Apartment',
+          fullAddress: '55 Wythe Avenue, Apt 8C, Brooklyn, NY 11249',
+          phone: '+1 (646) 555-0119',
+          isDefault: true,
+        },
+      ],
+    },
+  ],
+
+  // Default Active Customer Session (Demo Customer)
+  activeCustomerId: 'cust_001',
+
+  // Orders
+  orders: [
+    {
+      _id: 'CL-2026-1048',
+      customerId: 'cust_001',
+      customerName: 'Nadia El-Mansouri',
+      customerEmail: 'nadia.mansouri@example.com',
+      customerPhone: '+1 (212) 555-0148',
+      date: '2026-12-07T16:40:00Z',
+      status: 'new',
+      paymentMethod: 'Cash on Delivery',
+      shippingAddress: {
+        label: 'Residence',
+        fullAddress: '214 Crosby Street, Apt 5A, New York, NY 10012',
+        phone: '+1 (212) 555-0148',
+      },
+      items: [
+        { productId: 'prod_002', title: 'Structured Ivory Cotton Blazer', price: 390, quantity: 1, img: 'assets/images/prod-blazer.jpg' },
+        { productId: 'prod_005', title: 'Crisp Poplin Minimal Overshirt', price: 195, quantity: 1, img: 'assets/images/prod-overshirt.jpg' },
+      ],
+      subtotal: 585,
+      shippingFee: 0,
+      total: 585,
+    },
+    {
+      _id: 'CL-2026-1047',
+      customerId: 'cust_004',
+      customerName: 'Kenji Takahashi',
+      customerEmail: 'kenji.t@example.com',
+      customerPhone: '+1 (646) 555-0119',
+      date: '2026-12-07T11:15:00Z',
+      status: 'new',
+      paymentMethod: 'Card Terminal on Delivery',
+      shippingAddress: {
+        label: 'Apartment',
+        fullAddress: '55 Wythe Avenue, Apt 8C, Brooklyn, NY 11249',
+        phone: '+1 (646) 555-0119',
+      },
+      items: [
+        { productId: 'prod_001', title: 'Double-Breasted Wool Overcoat', price: 540, quantity: 1, img: 'assets/images/prod-overcoat.jpg' },
+      ],
+      subtotal: 540,
+      shippingFee: 0,
+      total: 540,
+    },
+    {
+      _id: 'CL-2026-1044',
+      customerId: 'cust_002',
+      customerName: 'Julian Vance',
+      customerEmail: 'julian.vance@example.com',
+      customerPhone: '+1 (415) 555-0192',
+      date: '2026-12-04T09:20:00Z',
+      status: 'preparing',
+      paymentMethod: 'Direct Bank Transfer',
+      shippingAddress: {
+        label: 'Home',
+        fullAddress: '1420 Jackson Street, San Francisco, CA 94109',
+        phone: '+1 (415) 555-0192',
+      },
+      items: [
+        { productId: 'prod_003', title: 'Ribbed Oatmeal Cashmere Crewneck', price: 320, quantity: 1, img: 'assets/images/prod-cashmere-knit.jpg' },
+        { productId: 'prod_007', title: 'Heather Merino Horn Cardigan', price: 245, quantity: 1, img: 'assets/images/prod-merino-cardigan.jpg' },
+      ],
+      subtotal: 565,
+      shippingFee: 0,
+      total: 565,
+    },
+    {
+      _id: 'CL-2026-1039',
+      customerId: 'cust_003',
+      customerName: 'Clara Lindqvist',
+      customerEmail: 'clara.lindqvist@example.com',
+      customerPhone: '+1 (312) 555-0174',
+      date: '2026-11-28T15:05:00Z',
+      status: 'dispatched',
+      paymentMethod: 'Cash on Delivery',
+      shippingAddress: {
+        label: 'Loft',
+        fullAddress: '832 W Fulton Market, Unit 402, Chicago, IL 60607',
+        phone: '+1 (312) 555-0174',
+      },
+      items: [
+        { productId: 'prod_008', title: 'Matte Calfskin Architectural Tote', price: 420, quantity: 1, img: 'assets/images/prod-tote.jpg' },
+      ],
+      subtotal: 420,
+      shippingFee: 0,
+      total: 420,
+    },
+    {
+      _id: 'CL-2026-1031',
+      customerId: 'cust_001',
+      customerName: 'Nadia El-Mansouri',
+      customerEmail: 'nadia.mansouri@example.com',
+      customerPhone: '+1 (212) 555-0148',
+      date: '2026-11-12T12:30:00Z',
+      status: 'completed',
+      paymentMethod: 'Card Terminal on Delivery',
+      shippingAddress: {
+        label: 'Design Studio',
+        fullAddress: '79 Greene Street, Floor 3, New York, NY 10012',
+        phone: '+1 (212) 555-0148',
+      },
+      items: [
+        { productId: 'prod_006', title: 'Sand Gabardine Storm Trench', price: 485, quantity: 1, img: 'assets/images/prod-trench.jpg' },
+        { productId: 'prod_010', title: 'Fine-Gauge Ivory Turtleneck', price: 175, quantity: 2, img: 'assets/images/prod-turtleneck.jpg' },
+      ],
+      subtotal: 835,
+      shippingFee: 0,
+      total: 835,
+    },
+  ],
+
+  // Testimonials (Pending, Approved, Rejected)
+  testimonials: [
+    {
+      _id: 'test_001',
+      customerName: 'Nadia El-Mansouri',
+      customerEmail: 'nadia.mansouri@example.com',
+      productTitle: 'Double-Breasted Wool Overcoat',
+      rating: 5,
+      content: 'The drape of the 620gsm virgin wool is remarkable. Clean shoulder structure and zero superfluous hardware—exactly what I look for in winter outerwear.',
+      submittedAt: '2026-12-07T14:10:00Z',
+      status: 'pending',
+    },
+    {
+      _id: 'test_002',
+      customerName: 'Kenji Takahashi',
+      customerEmail: 'kenji.t@example.com',
+      productTitle: 'Pleated Wide-Leg Wool Trousers',
+      rating: 5,
+      content: 'Exceptional fabric weight and crisp front pleats that hold their line throughout a full travel day. Minimalist tailoring done right.',
+      submittedAt: '2026-12-06T19:30:00Z',
+      status: 'pending',
+    },
+    {
+      _id: 'test_003',
+      customerName: 'Clara Lindqvist',
+      customerEmail: 'clara.lindqvist@example.com',
+      productTitle: 'Matte Calfskin Architectural Tote',
+      rating: 5,
+      content: 'Stands upright on its own without losing its clean silhouette. The vegetable-tanned leather already feels refined.',
+      submittedAt: '2026-11-30T10:15:00Z',
+      status: 'approved',
+    },
+    {
+      _id: 'test_004',
+      customerName: 'Julian Vance',
+      customerEmail: 'julian.vance@example.com',
+      productTitle: 'Ribbed Oatmeal Cashmere Crewneck',
+      rating: 4,
+      content: 'Substantial knit density and a calm neutral oatmeal shade that pairs effortlessly with charcoal wool.',
+      submittedAt: '2026-11-21T16:45:00Z',
+      status: 'approved',
+    },
+    {
+      _id: 'test_005',
+      customerName: 'Henrik Solberg',
+      customerEmail: 'henrik.s@example.com',
+      productTitle: 'Sand Gabardine Storm Trench',
+      rating: 3,
+      content: 'Review submission flagged for unrelated promotional links included in the original text.',
+      submittedAt: '2026-11-15T08:00:00Z',
+      status: 'rejected',
+    },
+  ],
+
+  // Contact Messages (Unread / Read)
+  contactMessages: [
+    {
+      _id: 'msg_001',
+      senderName: 'Elena Rostova',
+      email: 'elena.rostova@example.com',
+      subject: 'Restock inquiry — Brushed Alpaca Fringe Scarf',
+      message: 'Hello CLOTH team, could you let me know if the Brushed Alpaca Fringe Scarf is scheduled to return to stock before the end of December?',
+      submittedAt: '2026-12-08T09:15:00Z',
+      isRead: false,
+    },
+    {
+      _id: 'msg_002',
+      senderName: 'Marcus Vance',
+      email: 'm.vance@example.com',
+      subject: 'Garment care specifications for 620gsm wool overcoat',
+      message: 'Good afternoon. I recently received the Double-Breasted Wool Overcoat and wanted to confirm whether steaming or dry pressing is recommended between seasons.',
+      submittedAt: '2026-12-07T17:50:00Z',
+      isRead: false,
+    },
+    {
+      _id: 'msg_003',
+      senderName: 'Sora Watanabe',
+      email: 'sora.w@example.com',
+      subject: 'Studio appointment availability in New York',
+      message: 'Hi there, I will be visiting SoHo next Tuesday and would love to know your studio viewing hours.',
+      submittedAt: '2026-12-02T11:20:00Z',
+      isRead: true,
+    },
+  ],
+
+  // Website Content & Policies (Shared between Storefront & Admin)
+  websiteContent: {
+    aboutUs: {
+      title: 'About CLOTH',
+      subtitle: 'Form, Restraint, and Enduring Materiality.',
+      updatedAt: '2026-11-01',
+      sections: [
+        {
+          heading: 'Design Philosophy',
+          body: 'Founded on the belief that modern dressing requires clarity rather than excess, CLOTH produces small-batch architectural garments in a disciplined palette of black, charcoal, ivory, and raw stone. Every silhouette is refined to remove decorative noise and focus on cut, drape, and surface texture.',
+        },
+        {
+          heading: 'Material Provenance',
+          body: 'We partner directly with heritage mills in Biella, Osaka, and Lima. From 620gsm virgin wool and compact Japanese cotton poplin to undyed Peruvian Suri alpaca, our fabrics are selected for structural longevity and tactile calm.',
+        },
+        {
+          heading: 'One Edition Per Garment',
+          body: 'Each CLOTH piece is conceived as a singular, deliberate edition—released in a single definitive proportion and shade rather than endless seasonal variations.',
+        },
+      ],
+    },
+    policies: {
+      privacy: {
+        title: 'Privacy Policy',
+        updatedAt: '2026-10-15',
+        sections: [
+          {
+            heading: 'Information We Collect',
+            body: 'We collect only the information required to manage your CLOTH account and fulfill orders, including your name, email address, phone number, and saved delivery addresses.',
+          },
+          {
+            heading: 'How Information Is Used',
+            body: 'Personal details are used strictly for order processing, courier coordination, and account communication. CLOTH does not sell or rent customer information to third parties.',
+          },
+          {
+            heading: 'Data Retention & Inquiries',
+            body: 'You may review or update your saved addresses and contact details at any time from your Customer Profile, or contact our concierge for assistance.',
+          },
+        ],
+      },
+      terms: {
+        title: 'Terms and Conditions',
+        updatedAt: '2026-10-15',
+        sections: [
+          {
+            heading: 'Orders & Availability',
+            body: 'All CLOTH garments are produced in limited quantities. Placing an order constitutes an offer to purchase subject to stock verification at dispatch.',
+          },
+          {
+            heading: 'Pricing & Currency',
+            body: 'Displayed prices are listed in USD and exclude applicable regional duties or taxes unless expressly stated at checkout.',
+          },
+          {
+            heading: 'Intellectual Property',
+            body: 'All photography, garment patterns, typography, and brand marks on this platform remain the exclusive property of CLOTH.',
+          },
+        ],
+      },
+      shipping: {
+        title: 'Shipping Policy',
+        updatedAt: '2026-10-15',
+        sections: [
+          {
+            heading: 'Dispatch Schedule',
+            body: 'Orders are carefully inspected, steamed, and packaged in breathable garment covers within 1–2 business days of confirmation.',
+          },
+          {
+            heading: 'Shipping Rates',
+            body: 'Complimentary standard courier delivery applies to orders totaling $350 or more. Orders below $350 carry a flat $18 courier fee.',
+          },
+          {
+            heading: 'Delivery Contact',
+            body: 'Couriers use the delivery phone number assigned to your chosen shipping address, or your primary account phone number if none is specified.',
+          },
+        ],
+      },
+      returns: {
+        title: 'Returns and Refund Policy',
+        updatedAt: '2026-10-15',
+        sections: [
+          {
+            heading: 'Return Window',
+            body: 'Unworn garments in original condition with all woven tags and protective packaging intact may be returned within 14 days of delivery.',
+          },
+          {
+            heading: 'Inspection & Refunds',
+            body: 'Returned items undergo studio quality inspection upon arrival. Approved refunds are processed back to the original payment method within 5–7 business days.',
+          },
+          {
+            heading: 'Non-Returnable Items',
+            body: 'Archive pieces marked final sale or garments showing signs of wear, alteration, or scent cannot be accepted for return.',
+          },
+        ],
+      },
+    },
+  },
+};

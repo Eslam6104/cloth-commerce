@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonials — CLOTH Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-admin-page="testimonials" data-admin-title="Testimonials" class="bg-zinc-50 text-zinc-950">
+  <div id="admin-sidebar-mount"></div>
+
+  <div class="lg:pl-64 min-h-screen flex flex-col">
+    <div id="admin-topbar-mount"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Review Moderation</p>
+        <h2 class="font-editorial text-2xl text-zinc-950 mt-0.5">Testimonials</h2>
+      </div>
+
+      <div id="testimonials-tabs" class="flex items-center gap-2 border-b border-zinc-200 bg-white px-4"></div>
+      <div id="testimonials-list" class="space-y-4"></div>
+    </main>
+  </div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

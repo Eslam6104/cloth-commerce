@@ -1,0 +1,11 @@
+@if(myProduct){<h1>
+    {{myProduct.name}}
+</h1>
+<img [src]="staticURL + myProduct.imgURL" alt="">
+<p>{{myProduct.desc}}</p>
+<p>Price:{{myProduct.price}}</p>}
+
+<h3>Related Products</h3>
+@for(product of relatedProducts;track product){
+    <app-product [myProduct]="product"></app-product>
+}

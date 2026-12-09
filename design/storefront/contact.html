@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — CLOTH</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-page="contact" data-nav="contact" class="bg-white text-zinc-950">
+  <div id="cloth-header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="pb-8 border-b border-zinc-200">
+      <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Client Services</p>
+      <h1 class="font-editorial text-4xl text-zinc-950 mt-1">Contact Us</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10">
+      <div class="lg:col-span-5 space-y-6">
+        <p class="text-sm text-zinc-600 leading-relaxed">
+          For garment measurements, care inquiries, or order assistance, send a note to our studio team.
+        </p>
+
+        <div class="border border-zinc-200 bg-zinc-50 p-6 space-y-4 text-sm">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-zinc-400">Client Concierge</p>
+            <p id="contact-support-email" class="text-zinc-950 mt-1"></p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200">
+            <p class="text-[11px] uppercase tracking-wider text-zinc-400">Atelier Address</p>
+            <p id="contact-studio-address" class="text-zinc-700 mt-1"></p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200">
+            <p class="text-[11px] uppercase tracking-wider text-zinc-400">Hours</p>
+            <p class="text-zinc-700 mt-1">Monday – Friday, 10:00 AM – 6:00 PM EST</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form id="contact-form" class="border border-zinc-200 p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Your Name *</label>
+              <input type="text" id="contact-name" required placeholder="Full Name" class="cloth-input" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Email Address *</label>
+              <input type="email" id="contact-email" required placeholder="name@example.com" class="cloth-input" />
+            </div>
+          </div>
+          <div>
+            <label for="contact-subject" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Subject *</label>
+            <input type="text" id="contact-subject" required placeholder="Order inquiry, garment care, studio visit..." class="cloth-input" />
+          </div>
+          <div>
+            <label for="contact-message" class="block text-xs uppercase tracking-wider text-zinc-600 mb-1.5">Message *</label>
+            <textarea id="contact-message" rows="5" required placeholder="How may we assist you?" class="cloth-input"></textarea>
+          </div>
+
+          <button type="submit" class="cloth-btn-primary">Send Message</button>
+
+          <div id="contact-feedback" class="hidden border border-emerald-200 bg-emerald-50 text-emerald-950 px-4 py-3 text-xs">
+            Your message has been logged in this demo session and is visible under <strong>Contact Messages</strong> in the Admin Dashboard.
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="cloth-footer"></div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/storefront.js"></script>
+</body>
+</html>

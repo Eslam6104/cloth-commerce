@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — CLOTH Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-admin-page="products" data-admin-title="Products" class="bg-zinc-50 text-zinc-950">
+  <div id="admin-sidebar-mount"></div>
+
+  <div class="lg:pl-64 min-h-screen flex flex-col">
+    <div id="admin-topbar-mount"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Catalog Directory</p>
+          <h2 class="font-editorial text-2xl text-zinc-950 mt-0.5">Products</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <p id="admin-products-count" class="text-xs uppercase tracking-wider text-zinc-500">0 products</p>
+          <div id="admin-products-header-actions"></div>
+        </div>
+      </div>
+
+      <!-- Permission-aware notice -->
+      <div id="products-permission-banner"></div>
+
+      <!-- Quick Collection & Best Seller Control Tabs -->
+      <div id="admin-products-quick-tabs" class="flex flex-wrap items-center gap-2 border-b border-zinc-200 bg-white px-4"></div>
+
+      <!-- Search, Filters & Sorting -->
+      <div class="border border-zinc-200 bg-white p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="relative lg:col-span-2">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="search" id="admin-prod-search" placeholder="Search title or description..." class="cloth-input !pl-9" />
+        </div>
+        <select id="admin-prod-category" class="cloth-input"></select>
+        <select id="admin-prod-availability" class="cloth-input">
+          <option value="active">Active Catalog</option>
+          <option value="in_stock">In Stock</option>
+          <option value="out_of_stock">Out of Stock</option>
+          <option value="archived">Archived (Soft Deleted)</option>
+        </select>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="admin-prod-flag" class="cloth-input">
+            <option value="all">All Flags</option>
+            <option value="bestseller">Best Sellers</option>
+            <option value="new">New Arrivals</option>
+          </select>
+          <select id="admin-prod-sort" class="cloth-input">
+            <option value="newest">Newest</option>
+            <option value="price_asc">Price ↑</option>
+            <option value="price_desc">Price ↓</option>
+            <option value="stock_asc">Lowest Stock</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="border border-zinc-200 bg-white overflow-x-auto">
+        <table class="w-full cloth-table">
+          <thead class="bg-zinc-50">
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Availability</th>
+              <th>Indicators</th>
+              <th class="text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-body"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-products-pagination"></div>
+    </main>
+  </div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

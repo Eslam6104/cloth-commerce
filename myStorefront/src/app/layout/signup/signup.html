@@ -1,0 +1,9 @@
+<h1>signup</h1>
+
+<form (ngSubmit)="onSubmit()" [formGroup] = "signupForm">
+    name: <input type="text" formControlName="username"> <br>
+    email <input type="text" formControlName = "email"> <br>
+    password <input type="text" formControlName = "password"> <br>
+
+    <button>signup</button>
+</form>

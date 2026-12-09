@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Collection — CLOTH</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-page="shop" data-nav="shop" class="bg-white text-zinc-950">
+  <div id="cloth-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Page Heading & Controls -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-zinc-200">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Catalog</p>
+        <h1 class="font-editorial text-4xl text-zinc-950 mt-1">All Pieces</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+        <div class="relative flex-1 sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="search" id="shop-search-input" placeholder="Search title or description..."
+            class="cloth-input !pl-9" />
+        </div>
+        <button type="button" id="mobile-filter-open" class="lg:hidden cloth-btn-secondary !py-2.5 !px-4 !text-xs">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filters
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
+      <!-- Filter Sidebar -->
+      <aside id="shop-filter-sidebar" class="hidden lg:block lg:col-span-3 space-y-7">
+        <div class="flex items-center justify-between lg:hidden pb-4 border-b border-zinc-200">
+          <h2 class="text-sm font-medium uppercase tracking-[0.14em]">Filter Pieces</h2>
+          <button type="button" id="mobile-filter-close" class="p-1 text-zinc-500 hover:text-zinc-950">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Category -->
+        <div>
+          <h3 class="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-950 mb-3">Category</h3>
+          <div id="filter-category-list" class="space-y-2.5 text-zinc-700"></div>
+        </div>
+
+        <!-- Subcategory -->
+        <div class="pt-6 border-t border-zinc-200">
+          <label for="filter-subcategory" class="block text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-950 mb-3">
+            Subcategory
+          </label>
+          <select id="filter-subcategory" class="cloth-input"></select>
+        </div>
+
+        <!-- Price Range -->
+        <div class="pt-6 border-t border-zinc-200">
+          <h3 class="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-950 mb-3">Price Range (USD)</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input type="number" id="filter-min-price" min="0" placeholder="Min $" class="cloth-input" />
+            <input type="number" id="filter-max-price" min="0" placeholder="Max $" class="cloth-input" />
+          </div>
+        </div>
+
+        <!-- Stock Availability -->
+        <div class="pt-6 border-t border-zinc-200">
+          <h3 class="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-950 mb-3">Availability</h3>
+          <div class="space-y-2.5 text-sm text-zinc-700">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="filter-stock" value="all" checked class="accent-zinc-950" />
+              <span>All Items</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="filter-stock" value="in_stock" class="accent-zinc-950" />
+              <span>In Stock Only</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="filter-stock" value="out_of_stock" class="accent-zinc-950" />
+              <span>Out of Stock</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Curated Flags -->
+        <div class="pt-6 border-t border-zinc-200">
+          <h3 class="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-950 mb-3">Edition</h3>
+          <div class="space-y-2.5 text-sm text-zinc-700">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="filter-flag" value="all" checked class="accent-zinc-950" />
+              <span>All Editions</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="filter-flag" value="new" class="accent-zinc-950" />
+              <span>New Arrivals</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="filter-flag" value="bestseller" class="accent-zinc-950" />
+              <span>Best Sellers</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <button type="button" id="shop-reset-filters" class="cloth-btn-secondary w-full !py-2.5 !text-xs">
+            Reset All Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- Catalog Grid -->
+      <section class="lg:col-span-9">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <p id="shop-results-count" class="text-xs uppercase tracking-[0.12em] text-zinc-500">0 pieces</p>
+          <div class="flex items-center gap-2.5">
+            <label for="shop-sort-select" class="text-xs text-zinc-500">Sort:</label>
+            <select id="shop-sort-select" class="cloth-input !w-auto !py-1.5 !text-xs">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        <div id="shop-pagination" class="mt-12"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="cloth-footer"></div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/storefront.js"></script>
+</body>
+</html>
