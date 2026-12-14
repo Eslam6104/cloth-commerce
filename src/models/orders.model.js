@@ -24,13 +24,29 @@ const OrderSchema = new mongoose.Schema({
         }
     
     }],
-        status:{
-            type: String,
-            enum: ["pending", "preparing","shipped", "delivered","rejected", "cancelledByUser","cancelledByAdmin","refunded"],},
-            Address:{
-                type: mongoose.Schema.Types.ObjectId,
-                ref: "UserAddress",
-                required: true}
+    status:{
+        type: String,
+        enum: ["pending", "preparing","shipped", "delivered","rejected", "cancelledByUser","cancelledByAdmin","refunded"],
+        default: "pending"
+    },
+    Address:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Address",
+        required: true
+    },
+    deliveryAddress: {
+        label: { type: String, required: true },
+        address: { type: String, required: true }
+    },
+    phoneNumber: {
+        type: String,
+        required: true
+    },
+    totalPrice: {
+        type: Number,
+        required: true,
+        min: 0
+    }
 }, { timestamps: true })
 const Order = mongoose.model("Order", OrderSchema);
 export default Order;

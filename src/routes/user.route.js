@@ -12,7 +12,7 @@ const UserRouter = express.Router();
 
 UserRouter.post("/signup", createUser);
 UserRouter.get("/", authenticate, authorize("admin"), getAllUsers);
-UserRouter.get("/", authenticate, getUser);
+UserRouter.get("/me", authenticate, getUser);
 UserRouter.patch("/me", authenticate, updateUser);
-UserRouter.delete("/:id", authenticate, deleteUser);
+UserRouter.delete("/:id", authenticate, authorize("admin"), deleteUser);
 export default UserRouter;

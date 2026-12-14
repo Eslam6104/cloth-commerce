@@ -8,9 +8,18 @@ const ContactUsSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    subject: {
+        type: String,
+        trim: true,
+        default: ""
+    },
     message: {
         type: String,
         required: true
+    },
+    isRead: {
+        type: Boolean,
+        default: false
     }
 }, { timestamps: true });
 

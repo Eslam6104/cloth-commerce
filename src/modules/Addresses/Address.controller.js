@@ -1,4 +1,5 @@
 import { Address } from "../../models/Address.model.js";
+import { User } from "../../models/user.model.js";
 import AppError from "../../utils/AppError.util.js";
 export const CreateAddress = async (req, res, next) => {
     try {
@@ -21,7 +22,7 @@ export const GetAddresses = async (req, res, next) => {
     const userId = req.user._id;
     try {
    
-        const addresses = await Address.find({ user: userId },{isActive:1,label:1,address:1,});
+        const addresses = await Address.find({ user: userId, isActive: true },{isActive:1,label:1,address:1,});
         res.status(200).json(addresses);
     } catch (err) {
         next(err);

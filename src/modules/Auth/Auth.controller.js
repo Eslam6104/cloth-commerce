@@ -6,7 +6,7 @@ const SignIn= (user)=>{
         throw new AppError("Authentication is not configured", 500);
     }
     return jessonwebtoken.sign(
-        { id: user._id },
+        { id: user._id, role: user.role },
         process.env.SECRET_KEY,
         { expiresIn: process.env.EXPIRATION_TIME || '1h' });
      

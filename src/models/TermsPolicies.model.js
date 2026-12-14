@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { TermsOrPolicies } from "../Enums/TermsPolicies.js";
 const TermsPoliciesSchema = new mongoose.Schema({
   title: {
     type: String,
@@ -21,6 +20,6 @@ const TermsPoliciesSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
-const TermsPolicies = mongoose.model("TermsPolicies", TermsPoliciesSchema,TermsOrPolicies.TERMS);
+const TermsPolicies = mongoose.model("TermsPolicies", TermsPoliciesSchema);
 
 export { TermsPolicies };

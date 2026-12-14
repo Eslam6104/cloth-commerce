@@ -1,17 +1,18 @@
 import express from "express";
-import { CreateTermsPolicies, 
-    GetAllTermsPolicies,
+import { createTermsPolicies, 
+GetTermsPolicies, 
      GetTermsPoliciesById,
-      UpdateTermsPoliciesById, 
-      DeleteTermsPoliciesById } 
+      UpdateTermsPolicies, 
+      DeleteTermsPolicies } 
       from "../modules/TermsPolicies/TermsPolicies.controller.js";
+import { authenticate } from "../middlewares/authenticate.middleware.js";
+import { authorize } from "../middlewares/role.middleware.js";
+const TermpolicyRouter = express.Router();
 
-const router = express.Router();
+TermpolicyRouter.post("/", authenticate, authorize("admin"), createTermsPolicies);
+TermpolicyRouter.get("/", GetTermsPolicies);
+TermpolicyRouter.get("/:id", GetTermsPoliciesById);
+TermpolicyRouter.put("/:id", authenticate, authorize("admin"), UpdateTermsPolicies);
+TermpolicyRouter.delete("/:id", authenticate, authorize("admin"), DeleteTermsPolicies);
 
-router.post("/", CreateTermsPolicies);
-router.get("/", GetAllTermsPolicies);
-router.get("/:id", GetTermsPoliciesById);
-router.put("/:id", UpdateTermsPoliciesById);
-router.delete("/:id", DeleteTermsPoliciesById);
-
-export default router;
+export default TermpolicyRouter;

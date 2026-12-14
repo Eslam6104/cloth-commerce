@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
-import { test } from "node:test";
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 const emailRegex = /^\S+@\S+\.\S+$/;
 const phoneNumberRegex = /^\d{11}$/;
@@ -17,7 +16,7 @@ const  UserSchema = new mongoose.Schema({
         unique: true,
         trim: true,
         lowercase: true,
-        match: test(emailRegex) || "Please enter a valid email"
+        match: [emailRegex, "Please enter a valid email"]
     },
     password: {
         type: String,
@@ -25,12 +24,12 @@ const  UserSchema = new mongoose.Schema({
         required: true,
         minlength: 8,
         select: false,
-        match: test(passwordRegex) || "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number and one special character"
+        match: [passwordRegex, "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number and one special character"]
     },
     phoneNumber: {
         type: String,
         trim: true,
-        match: test(phoneNumberRegex) || "Please enter a valid phone number",
+        match: [phoneNumberRegex, "Please enter a valid phone number"],
     },
     AdressList:[{
         type: mongoose.Schema.Types.ObjectId,

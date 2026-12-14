@@ -1,4 +1,5 @@
 import { User, emailRegex, passwordRegex, phoneNumberRegex } from "../../models/user.model.js";
+import { Address } from "../../models/Address.model.js";
 
 export const createUser = async (req, res, next) => {
     try {
@@ -38,7 +39,25 @@ export const createUser = async (req, res, next) => {
 }
 export const getAllUsers = async (req, res, next) => {
     try {
-        const users = await User.find();
+        const users = await User.aggregate([
+            { $project: { password: 0 } },
+            {
+                $lookup: {
+                    from: Address.collection.name,
+                    let: { userId: "$_id" },
+                    pipeline: [
+                        {
+                            $match: {
+                                isActive: true,
+                                $expr: { $eq: ["$user", "$$userId"] }
+                            }
+                        },
+                        { $project: { user: 1, label: 1, address: 1, isActive: 1 } }
+                    ],
+                    as: "addresses"
+                }
+            }
+        ]);
         res.status(200).json({ success: true, message: "Users retrieved successfully", users });
     }
     catch (err) {
@@ -47,7 +66,7 @@ export const getAllUsers = async (req, res, next) => {
 }
 export const getUser = async (req, res, next) => {
     try {
-        const { id } = req.params;
+        const id = req.params.id || req.user?._id;
         const user = await User.findById(id);
         if (!user) {
             return res.status(404).json({ message: "User not found" });

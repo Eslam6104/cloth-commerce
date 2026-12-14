@@ -2,6 +2,7 @@ import { Router} from 'express';
 import {
     createCategory,
     getAllCategories,
+    getCategoriesWithChildren,
     getCategoryBySlug,
     updateCategory,
     deleteCategory,
@@ -11,6 +12,7 @@ import { authorize } from "../middlewares/role.middleware.js";
 import {upload} from "../middlewares/upload.middleware.js";
 const CategoryRouter = Router();
 CategoryRouter.get("/", getAllCategories);
+CategoryRouter.get("/tree", getCategoriesWithChildren);
 CategoryRouter.get("/:slug", getCategoryBySlug);
 CategoryRouter.post(
     "/",

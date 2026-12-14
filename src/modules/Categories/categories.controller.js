@@ -174,3 +174,31 @@ export const deleteCategory = async (req, res, next) => {
         next(err);
     }
 }
+
+export const getCategoriesWithChildren = async (req, res, next) => {
+    try {
+        const categories = await Category.aggregate([
+            { $match: { isActive: { $ne: false }, parent: null } },
+            { $sort: { title: 1 } },
+            {
+                $lookup: {
+                    from: Category.collection.name,
+                    let: { parentId: "$_id" },
+                    pipeline: [
+                        {
+                            $match: {
+                                isActive: { $ne: false },
+                                $expr: { $eq: ["$parent", "$$parentId"] }
+                            }
+                        },
+                        { $sort: { title: 1 } }
+                    ],
+                    as: "children"
+                }
+            }
+        ]);
+        res.status(200).json({ message: "Categories retrieved successfully", categories });
+    } catch (err) {
+        next(err);
+    }
+};
